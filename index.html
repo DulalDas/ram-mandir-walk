@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shri Ram Janmabhoomi Mandir, Ayodhya &middot; photo walk (demo)</title>
+<meta name="description" content="A photo walk through the Shri Ram Janmabhoomi Mandir complex in Ayodhya: real photographs at real viewpoints, drag to look around, step from one spot to the next.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a09'/%3E%3Cpath d='M16 5l7 7h-2v9h-3v-6h-4v6h-3v-9H9z' fill='%23d8a94e'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="intro.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="stage" class="stage" aria-label="Photo walk viewport">
+    <div id="frame" class="frame">
+      <img id="photo" class="photo" alt="" draggable="false">
+      <div id="markers" class="markers"></div>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="loader" class="loader" aria-hidden="true"><span></span></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">Shri Ram Janmabhoomi Mandir</h1>
+      <p class="brand-sub">Ayodhya &middot; photo walk</p>
+    </div>
+    <div class="top-actions">
+      <span class="badge">Demo</span>
+      <button id="btnCredits" class="icon-btn" type="button" aria-label="Photo credits and licences">i</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="hud-count"><span id="idx">1</span><span class="hud-total" id="total">/7</span></div>
+    <div class="hud-text">
+      <p class="hud-name" id="stopName">&nbsp;</p>
+      <p class="hud-bn" id="stopBn">&nbsp;</p>
+      <p class="hud-cr" id="stopCr">&nbsp;</p>
+    </div>
+    <button id="btnInfo" class="icon-btn small" type="button" aria-label="About this view">?</button>
+  </div>
+
+  <nav class="route" id="route" aria-label="Route stops"></nav>
+
+  <div class="controls">
+    <button id="btnPrev" class="ctrl" type="button" aria-label="Previous stop">&#8249;</button>
+    <button id="btnWalk" class="ctrl primary" type="button" aria-label="Walk automatically">
+      <span class="play" aria-hidden="true">&#9654;</span><span class="lbl">Walk</span>
+    </button>
+    <button id="btnNext" class="ctrl" type="button" aria-label="Next stop">&#8250;</button>
+  </div>
+
+  <p class="hint" id="hint">Drag to look around &middot; tap a marker to walk on</p>
+
+  <!-- Intro -->
+  <div class="intro" id="intro">
+    <div class="intro-bg" id="introBg" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <p class="intro-kicker">Demo</p>
+      <h2 class="intro-title">Walk the Ram Mandir</h2>
+      <p class="intro-sub">Seven stops through the Shri Ram Janmabhoomi Mandir complex at Ayodhya, built from real photographs taken on site. Drag to look around; step from one viewpoint to the next.</p>
+      <button class="intro-btn" id="btnBegin" type="button">Begin the walk</button>
+      <p class="intro-note">Photographs, not a 3D model: every view is a real photo, each one credited to its photographer and licence. Shot on different visits, so light and crowds change between stops.</p>
+    </div>
+  </div>
+
+  <!-- Stop info -->
+  <div class="panel" id="panel" hidden>
+    <div class="panel-card">
+      <button class="panel-close" type="button" data-close="panel" aria-label="Close">&times;</button>
+      <p class="panel-kicker" id="panelIdx">Stop 1</p>
+      <h3 class="panel-title" id="panelTitle"></h3>
+      <p class="panel-cap" id="panelCap"></p>
+      <p class="panel-credit" id="panelCredit"></p>
+    </div>
+  </div>
+
+  <!-- Credits -->
+  <div class="panel" id="credits" hidden>
+    <div class="panel-card wide">
+      <button class="panel-close" type="button" data-close="credits" aria-label="Close">&times;</button>
+      <h3 class="panel-title">Photographs and licences</h3>
+      <p class="panel-cap">Every photograph here is freely licensed and is reproduced with its author and licence. Nothing on this page is a drawing, a model or a generated image.</p>
+      <ul class="credit-list" id="creditList"></ul>
+      <p class="panel-credit">GODL-India is the Government Open Data Licence, India. CC BY-SA 4.0 requires attribution and share-alike. Full licence texts are linked above.</p>
+    </div>
+  </div>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
